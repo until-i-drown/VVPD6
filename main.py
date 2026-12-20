@@ -84,14 +84,19 @@ def replace_small_elements(arr):
     first_row_sum = sum(arr[0])
     print(f"Сумма элементов первой строки: {first_row_sum}")
 
-    # Проходим по всем элементам и заменяем те, что меньше суммы
-    for i in range(len(arr)):
-        for j in range(len(arr[0])):
-            if arr[i][j] < first_row_sum:
-                arr[i][j] = first_row_sum
+    # Строим новый массив, чтобы не испортить исходный
+    new_arr = []
+    for row in arr:
+        new_row = []
+        for x in row:
+            if x < first_row_sum:
+                new_row.append(first_row_sum)
+            else:
+                new_row.append(x)
+        new_arr.append(new_row)
 
-    print("Массив после замены:")
-    print_array(arr)
+    print('Массив после замены:')
+    print_array(new_arr)
 
 
 def main():
@@ -131,6 +136,9 @@ def main():
                     arr.append(row)
             elif sub == "2":
                 arr = [[random.randint(0, 100) for _ in range(cols)] for _ in range(rows)]
+            else:
+                print('Ошибка: выберите 1 или 2.')
+                continue
             print("Массив создан.")
 
         elif choice == "3":
@@ -166,10 +174,15 @@ def main():
                     replace_small_elements(arr)
                 elif f == "6":
                     break
+                else:
+                    print('Ошибка: выберите пункт от 1 до 6.')
 
         elif choice == "5":
             print("Выход...")
             break
+
+        else:
+            print('Ошибка: выберите пункт от 1 до 5.')
 
 
 if __name__ == "__main__":

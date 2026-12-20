@@ -2,6 +2,21 @@
 import random
 
 
+def read_int(text, min_value=None):
+    """Просит целое число, пока пользователь не введет его верно."""
+    while True:
+        value_text = input(text).strip()
+        try:
+            value = int(value_text)
+        except ValueError:
+            print("Ошибка: нужно ввести целое число.")
+            continue
+        if min_value is not None and value < min_value:
+            print(f'Ошибка: число должно быть не меньше {min_value}.')
+            continue
+        return value
+
+
 def print_array(arr):
     """Выводит массив построчно."""
     for row in arr:
@@ -96,8 +111,8 @@ def main():
         choice = input("Выберите пункт: ")
 
         if choice == "1":
-            rows = int(input("Введите количество строк: "))
-            cols = int(input("Введите количество столбцов: "))
+            rows = read_int("Введите количество строк: ", 1)
+            cols = read_int("Введите количество столбцов: ", 1)
             arr = None  # сбрасываем старый массив при смене размера
             print(f"Размер задан: {rows}x{cols}")
 
@@ -112,7 +127,7 @@ def main():
                 for i in range(rows):
                     row = []
                     for j in range(cols):
-                        row.append(int(input(f"[{i}][{j}]: ")))
+                        row.append(read_int(f"[{i}][{j}]: "))
                     arr.append(row)
             elif sub == "2":
                 arr = [[random.randint(0, 100) for _ in range(cols)] for _ in range(rows)]
@@ -146,7 +161,7 @@ def main():
                 elif f == "3":
                     print_max_column_sum(arr)
                 elif f == "4":
-                    print_main_diagonal()
+                    print_main_diagonal(arr)
                 elif f == "5":
                     replace_small_elements(arr)
                 elif f == "6":

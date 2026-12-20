@@ -1,13 +1,15 @@
+"""Работа с двумерными массивами: меню и функции 6, 16, 21, 23, 29."""
 import random
 
 
 def print_array(arr):
+    """Выводит массив построчно."""
     for row in arr:
         print(row)
 
 
-
-def func_6(arr):
+def print_row_and_column_sums(arr):
+    """Функция 6: суммы элементов каждой строки и столбца."""
     print("Суммы строк:")
     for i, row in enumerate(arr):
         print(f"Строка {i + 1}: {sum(row)}")
@@ -19,7 +21,8 @@ def func_6(arr):
         print(f"Столбец {j + 1}: {col_sum}")
 
 
-def func_16(arr):
+def print_rows_with_ten(arr):
+    """Функция 16: номера строк, в которых есть элемент 10."""
     result = []
     for i, row in enumerate(arr):
         if 10 in row:
@@ -31,7 +34,8 @@ def func_16(arr):
         print("Строк с элементом 10 нет.")
 
 
-def func_21(arr):
+def print_max_column_sum(arr):
+    """Функция 21: столбец (столбцы) с наибольшей суммой элементов."""
     cols = len(arr[0])
     sums = []
 
@@ -49,7 +53,8 @@ def func_21(arr):
     print(f"Столбец(ы) с максимальной суммой (нумерация с 1): {best_cols}")
 
 
-def func_23(arr):
+def print_main_diagonal(arr):
+    """Функция 23: элементы главной диагонали и их сумма."""
     # Находим минимальный размер, если массив не квадратный
     n = min(len(arr), len(arr[0]))
     diagonal = [arr[i][i] for i in range(n)]
@@ -58,7 +63,8 @@ def func_23(arr):
     print("Сумма элементов главной диагонали:", sum(diagonal))
 
 
-def func_29(arr):
+def replace_small_elements(arr):
+    """Функция 29: замена элементов, меньших суммы первой строки."""
     # Считаем сумму элементов первой строки (индекс 0)
     first_row_sum = sum(arr[0])
     print(f"Сумма элементов первой строки: {first_row_sum}")
@@ -73,9 +79,8 @@ def func_29(arr):
     print_array(arr)
 
 
-
-
 def main():
+    """Главное меню."""
     arr = None
     rows = None
     cols = None
@@ -125,18 +130,25 @@ def main():
                 continue
 
             while True:
-                print("\n1. Функция 6\n2. Функция 16\n3. Функция 21\n4. Функция 23\n5. Функция 29\n6. Назад")
+                print(
+                    "1. Суммы элементов каждой строки и столбца"
+                    "\n2. Номера строк, в которых есть элемент 10"
+                    "\n3. Столбец (столбцы) с наибольшей суммой элементов"
+                    "\n4. Элементы главной диагонали и их сумма"
+                    "\n5. Замена элементов, меньших суммы первой строки"
+                    "\n6. Назад"
+                )
                 f = input("Выберите функцию: ")
                 if f == "1":
-                    func_6(arr)
+                    print_row_and_column_sums(arr)
                 elif f == "2":
-                    func_16(arr)
+                    print_rows_with_ten(arr)
                 elif f == "3":
-                    func_21(arr)
+                    print_max_column_sum(arr)
                 elif f == "4":
-                    func_23(arr)
+                    print_main_diagonal()
                 elif f == "5":
-                    func_29(arr)
+                    replace_small_elements(arr)
                 elif f == "6":
                     break
 
